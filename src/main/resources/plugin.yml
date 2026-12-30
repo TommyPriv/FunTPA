@@ -10,7 +10,7 @@ commands:
   tpaccept: {description: Accept a teleport request, usage: /tpaccept [player], permission: funtpa.use}
   tpadeny: {description: Deny a teleport request, usage: /tpadeny [player], permission: funtpa.use}
   tpadelete: {description: Withdraw outgoing teleport requests, usage: /tpadelete [player], permission: funtpa.use}
-  funtpa: {description: FunTPA administration, usage: /funtpa <reload|status>, permission: funtpa.admin}
+  funtpa: {description: FunTPA administration and request details, usage: /funtpa <reload|status>, permission: funtpa.use}
 permissions:
   funtpa.use: {description: Use teleport requests, default: true}
   funtpa.bypass.cooldown: {description: Bypass request cooldown, default: op}
