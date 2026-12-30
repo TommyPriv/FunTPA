@@ -188,6 +188,13 @@ public final class FunTPA extends JavaPlugin implements Listener, CommandExecuto
     @Override public boolean onCommand(CommandSender sender,Command command,String label,String[] args) {
         String cmd=command.getName().toLowerCase(Locale.ROOT);
         if(cmd.equals("funtpa")) {
+            if(args.length==2 && args[0].equalsIgnoreCase("details") && sender instanceof Player viewer && sender.hasPermission("funtpa.use")) {
+                try {
+                    Request r=requests.get(UUID.fromString(args[1]));
+                    if(r!=null && r.target.equals(viewer.getUniqueId())) viewer.sendMessage(msg("details",Map.of("player",safeName(r.sender),"type",r.here?"TPA-HERE":"TPA","seconds",String.valueOf(Math.max(0,(r.expiresAt-System.currentTimeMillis())/1000)))));
+                } catch(IllegalArgumentException ignored) {}
+                return true;
+            }
             if(!sender.hasPermission("funtpa.admin"))return true;
             if(args.length==1&&args[0].equalsIgnoreCase("reload")){reloadConfig();send(sender,"reloaded");return true;}
             if(args.length==1&&args[0].equalsIgnoreCase("status")){sender.sendMessage(msg("status",Map.of("enabled",String.valueOf(getConfig().getBoolean("settings.enabled")),"requests",String.valueOf(requests.size()),"teleports",String.valueOf(teleports.size()))));return true;}
