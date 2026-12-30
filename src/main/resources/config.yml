@@ -1,0 +1,22 @@
+settings:
+  enabled: true
+  request-timeout-seconds: 60
+  request-cooldown-seconds: 5
+  max-outgoing-requests: 5
+  max-incoming-requests: 10
+  teleport:
+    delay-seconds: 0
+    cancel-on-move: true
+    cancel-on-damage: false
+    allow-cross-world: true
+  chat-buttons:
+    enabled: true
+    accept: "<green>[✔ Annehmen]</green>"
+    deny: "<red>[✖ Ablehnen]</red>"
+    delete: "<red>[✖ Anfrage zurückziehen]</red>"
+    details: "<gray>[ℹ Details]</gray>"
+  sounds:
+    enabled: true
+    request: ENTITY_EXPERIENCE_ORB_PICKUP
+    accept: ENTITY_PLAYER_LEVELUP
+    deny: BLOCK_NOTE_BLOCK_BASS
