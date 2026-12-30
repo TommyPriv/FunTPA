@@ -11,6 +11,7 @@ import org.bukkit.event.*;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.player.PlayerMoveEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
+import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.scheduler.BukkitTask;
 
@@ -227,6 +228,7 @@ public final class FunTPA extends JavaPlugin implements Listener, CommandExecuto
         Location from=e.getFrom(),to=e.getTo();
         if(from.getWorld()!=to.getWorld()||from.distanceSquared(to)>0.0001)cancelTeleport(id,true);
     }
+    @EventHandler public void onDeath(PlayerDeathEvent e) { if(teleporting.contains(e.getEntity().getUniqueId()))cancelTeleport(e.getEntity().getUniqueId(),true); }
     @EventHandler public void onDamage(EntityDamageEvent e) {
         if(e.getEntity() instanceof Player p&&getConfig().getBoolean("settings.teleport.cancel-on-damage",false)&&teleporting.contains(p.getUniqueId()))cancelTeleport(p.getUniqueId(),true);
     }
