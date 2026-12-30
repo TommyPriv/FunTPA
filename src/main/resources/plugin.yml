@@ -1,0 +1,18 @@
+name: FunTPA
+version: 1.0.0
+main: de.funsmp.funtpa.FunTPA
+api-version: '26.4'
+author: FunSMP
+description: Interactive teleport requests for FunSMP
+commands:
+  tpa: {description: Request teleportation to a player, usage: /tpa <player>, permission: funtpa.use}
+  tpahere: {description: Request a player to teleport to you, usage: /tpahere <player>, permission: funtpa.use}
+  tpaccept: {description: Accept a teleport request, usage: /tpaccept [player], permission: funtpa.use}
+  tpadeny: {description: Deny a teleport request, usage: /tpadeny [player], permission: funtpa.use}
+  tpadelete: {description: Withdraw outgoing teleport requests, usage: /tpadelete [player], permission: funtpa.use}
+  funtpa: {description: FunTPA administration, usage: /funtpa <reload|status>, permission: funtpa.admin}
+permissions:
+  funtpa.use: {description: Use teleport requests, default: true}
+  funtpa.bypass.cooldown: {description: Bypass request cooldown, default: op}
+  funtpa.bypass.limit: {description: Bypass request limits, default: op}
+  funtpa.admin: {description: Administer FunTPA, default: op}
